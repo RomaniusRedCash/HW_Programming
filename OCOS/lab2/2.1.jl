@@ -31,10 +31,10 @@ for (sig, name) in zip(signals, names)
               xlabel="Частота (Гц)", ylabel="Re", zlabel="Im",
               title="3D Спектр: \$$name(t)\$", zlims=(-0.6, 0.6), legend = false)
     p2 = plot(markerstrokewidth=0,frequencies, amp_spec,
-              xlabel="Частота (Гц)", ylabel="\$|X(jω)|\$",
+              xlabel="Частота (Гц)", ylabel="\$|X(j\\omega)|\$",
               title="Амплитудный спектр", xlims=(-20, 20), markersize = 2, marker = :circle, seriestype = :stem, legend = false)
     p3 = plot(markerstrokewidth=0,frequencies, phase_spec,
-              xlabel="Частота (Гц)", ylabel="\$arg(X(jω))\$",
+              xlabel="Частота (Гц)", ylabel="\$arg(X(j\\omega))\$",
               title="Фазовый спектр", xlims=(-20, 20), markersize = 2, marker = :circle, seriestype = :stem, legend = false)
     savefig(plot(p1, p2, p3, layout=(3, 1), size=(800, 900)), "plt/2/1/$name")
 end
@@ -45,7 +45,7 @@ systems_s = Dict(
     "H_1" => [[1.0], [1.0]],
     "H_2" => [[1.0], [0.0, 0.5]],
     "H_3" => [[0.0, 0.5], [1.0]],
-    "H_4" => [[0.0, 0.1], [1.0, 0.5]],
+    "H_4" => [[0.0, 1], [1.0, 0.5]],
     "H_5" => [[1.0], [1.0, 0.5]],
 )
 for (n, a) in [1=>0.0, 2=>0.5, 3=>1.5]
@@ -96,15 +96,15 @@ end
 # #
 # #     println("----------------------------------------")
 # #     println("Система: $name")
-# #     println("H(jω)  = ", simplify(H))
+# #     println("H(j\\omega)  = ", simplify(H))
 # #
 # #     # АЧХ как символьный корень из суммы квадратов Re и Im
 # #     A_omega = simplify(sqrt(r^2 + i_part^2))
-# #     println("АЧХ(ω) = ", A_omega)
+# #     println("АЧХ(\\omega) = ", A_omega)
 # #
 # #     # ФЧХ через atan(Im, Re)
 # #     Phi_omega = simplify(atan(i_part, r))
-# #     println("ФЧХ(ω) = ", Phi_omega)
+# #     println("ФЧХ(\\omega) = ", Phi_omega)
 # # end
 
 
@@ -129,7 +129,7 @@ for name in ["H_$i" for i in range(1,5)]
     sys = systems_s[name]
     A, Phi = compute_freq_resp(sys[1], sys[2], omega)
     L = 20 .* log10.(max.(A, 1e-12))
-    p_lachh = plot(title = "ЛАЧХ", xlabel = "\$ω\$", ylabel = "дБ", xscale = :log10, lw = 2, grid = true, ylims = (min(minimum(L), 0.0) - 5.0, max(maximum(L), 0.0) + 5.0))
+    p_lachh = plot(title = "ЛАЧХ", xlabel = "\$\\omega\$", ylabel = "дБ", xscale = :log10, lw = 2, grid = true, ylims = (min(minimum(L), 0.0) - 5.0, max(maximum(L), 0.0) + 5.0))
     p_ph = plot(title = "ФЧХ", xlabel = "\$\\omega\$", ylabel = "\$\\Phi(\\omega)\$", xscale = :log10, lw = 2, grid = true)
     plot!(p_lachh, omega, L, label = "\$$name\$")
     plot!(p_ph, omega, Phi, label = "\$$name\$")
@@ -137,19 +137,19 @@ for name in ["H_$i" for i in range(1,5)]
         target_L = maximum(L) - 3.01
         w_cut = omega[argmin(abs.(L .- target_L))]
         vline!(p_lachh, [w_cut], label = false, linestyle = :dash, color = :gray)
-        scatter!(p_lachh, [w_cut], [target_L], label = "-3 дБ (ω=$(round(w_cut, digits=2)))", color = :black, markersize = 4)
+        scatter!(p_lachh, [w_cut], [target_L], label = "-3 дБ (\\omega=$(round(w_cut, digits=2)))", color = :black, markersize = 4)
     end
     savefig(plot(p_lachh, p_ph, layout=(2, 1)), "plt/2/1/$name")
 end
 
-p_h6_lachh = plot(title = "ЛАЧХ", xlabel = "\$ω\$", ylabel = "дБ", xscale = :log10, lw = 2, grid = true)
+p_h6_lachh = plot(title = "ЛАЧХ", xlabel = "\$\\omega\$", ylabel = "дБ", xscale = :log10, lw = 2, grid = true)
 p_h6_ph = plot(title = "ФЧХ", xlabel = "\$\\omega\$", ylabel = "\$\\Phi(\\omega)\$", xscale = :log10, lw = 2, grid = true)
 for a in [1,2,3]
     sys = systems_s["H_{6,a$a}"]
     A, Phi = compute_freq_resp(sys..., omega)
     L = 20 .* log10.(max.(A, 1e-12))
-    plot!(p_h6_lachh, omega, L, label = "\$H_6 (a = $a)\$")
-    plot!(p_h6_ph, omega, Phi, label = "\$H_6 (a = $a)\$")
+    plot!(p_h6_lachh, omega, L, label = "\$H_6\$ (\$a = $a\$)")
+    plot!(p_h6_ph, omega, Phi, label = "\$H_6\$ (\$a = $a\$)")
 #     if a in [0.5, 1.5]
         target_L = L[1] - 3.01
         w_cut = omega[argmin(abs.(L .- target_L))]
@@ -163,10 +163,10 @@ K = 1.0
 tau = 2.0
 L_h7 = fill(20 * log10(K), length(omega))
 Phi_h7 = -rad2deg.(tau .* omega)
-p_lachh = plot(title = "ЛАЧХ (H_7)", xlabel = "ω (рад/с)", ylabel = "дБ", xscale = :log10, lw = 2, grid = true, ylims = (-5, 5))
-p_ph = plot(title = "ФЧХ (H_7)", xlabel = "ω (рад/с)", ylabel = "Φ(ω) (град)", xscale = :log10, lw = 2, grid = true)
-plot!(p_lachh, omega, L_h7, label = "H_7")
+p_lachh = plot(title = "ЛАЧХ (\$H_7\$)", xlabel = "\$\\omega\$ (рад/с)", ylabel = "дБ", xscale = :log10, lw = 2, grid = true, ylims = (-5, 5))
+p_ph = plot(title = "ФЧХ (\$H_7\$)", xlabel = "\$\\omega\$ (рад/с)", ylabel = "\$\\Phi(\\omega)\$ (град)", xscale = :log10, lw = 2, grid = true)
+plot!(p_lachh, omega, L_h7, label = "\$H_7\$")
 hline!(p_lachh, [0.0], label = false, linestyle = :dot, color = :gray)
-plot!(p_ph, omega, Phi_h7, label = "H_7")
+plot!(p_ph, omega, Phi_h7, label = "\$H_7\$")
 savefig(plot(p_lachh, p_ph, layout=(2, 1)), "plt/2/1/H_7.png")
 

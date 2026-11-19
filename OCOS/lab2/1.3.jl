@@ -101,7 +101,25 @@ open("lua/1/3/disk.lua", "w") do io
 end
 
 open("lua/1/3/recur.lua", "w") do io
-    println(io, "return \"y[n] = $(join(["$(round(i, sigdigits=4))x[n$(k - 1 == 0 ? "" : "-$(k-1)")]" for (k, i) in enumerate(b_coeffs)], " + ")) -\\\\\\\\- $(join(["$(round(-i, sigdigits=4))y[n-$k]" for (k, i) in enumerate(a_coeffs[1:end-1])], " + "))\"")
+    b_rev = reverse(b_coeffs)
+    a_rev = reverse(a_coeffs)
+
+    str_x=""
+    for (k, i) in enumerate(b_rev)
+        i = string(round(i, sigdigits=4))
+        if !isempty(str_x)
+            str_x = str_x * (i[1] != '-' ? "+" : "")
+        end
+        str_x = str_x * i * "x[n$(k - 1 == 0 ? "" : "-$(k-1)")]"
+    end
+    str_y=""
+    for (k, i) in enumerate(a_rev[2:end])
+        i = string(round(i, sigdigits=4))
+        is_neg = i[1] == '-'
+        str_y = str_y * (is_neg ? "+" : "-") * (is_neg ? i[2:end] : i) * "y[n$(k == 0 ? "" : "-$(k)")]"
+    end
+
+    println(io, "return \"y[n] = $str_x $(str_y[1])\\\\\\\\$str_y\"")
 end
 
 

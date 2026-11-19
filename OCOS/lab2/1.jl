@@ -28,8 +28,8 @@ function write_sys(sys, path, syst)
         for (name, coeffs) in sys
             num_coeffs = coeffs[1]
             den_coeffs = coeffs[2]
-            zeros_sys = length(num_coeffs) > 1 ? roots(Polynomial(num_coeffs)) : []
-            poles_sys = length(den_coeffs) > 1 ? roots(Polynomial(den_coeffs)) : []
+            zeros_sys = unique(length(num_coeffs) > 1 ? roots(Polynomial(num_coeffs)) : [])
+            poles_sys = unique(length(den_coeffs) > 1 ? roots(Polynomial(den_coeffs)) : [])
             if syst == "s"
                 is_stable = isempty(poles_sys) ? true : all(real.(poles_sys) .< 0)
             elseif syst == "z"
@@ -90,7 +90,13 @@ function generate_recurrence(name, sys)
         end
     end
     all_terms = vcat(rhs_terms, lhs_terms)
-    return "[\"$name\"] = \"y[n] = $(isempty(all_terms) ? "0" : join(all_terms, " + "))\","
+    str = ""
+    for i in all_terms
+        if isempty(str) str = str * i else
+            str = str * (i[1] == '-' ? i : "+"*i)
+        end
+    end
+    return "[\"$name\"] = \"y[n] = $(isempty(str) ? "0" : str)\","
 end
 
 open("lua/1/rec.lua", "w") do io
