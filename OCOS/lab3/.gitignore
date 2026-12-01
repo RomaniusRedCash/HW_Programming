@@ -1,0 +1,4 @@
+*.lua
+lua/*
+plt/*
+*.png
