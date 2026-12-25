@@ -1,0 +1,479 @@
+> Task :checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :processResources UP-TO-DATE
+> Task :compileKotlin
+> Task :compileJava NO-SOURCE
+> Task :classes UP-TO-DATE
+> Task :resolveMainClassName
+
+> Task :bootRun
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-17T14:02:16.620+03:00  INFO 27058 --- [ns-quest-system] [  restartedMain] com.stalker.ns.NsApplicationKt           : Starting NsApplicationKt using Java 25.0.4.1 with PID 27058 (/mnt/Disk_Z/ВУЗ/LaTeX/OOP/lua_/lab0/source/ns/build/classes/kotlin/main started by romaniusredcash in /mnt/Disk_Z/ВУЗ/LaTeX/OOP/lua_/lab0/source/ns)
+2026-12-17T14:02:16.623+03:00 DEBUG 27058 --- [ns-quest-system] [  restartedMain] com.stalker.ns.NsApplicationKt           : Running with Spring Boot v4.2.0, Spring v7.1.0
+2026-12-17T14:02:16.624+03:00  INFO 27058 --- [ns-quest-system] [  restartedMain] com.stalker.ns.NsApplicationKt           : No active profile set, falling back to 1 default profile: "default"
+2026-12-17T14:02:16.684+03:00  INFO 27058 --- [ns-quest-system] [  restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-12-17T14:02:16.684+03:00  INFO 27058 --- [ns-quest-system] [  restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-12-17T14:02:17.320+03:00  INFO 27058 --- [ns-quest-system] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-17T14:02:17.395+03:00  INFO 27058 --- [ns-quest-system] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 66 ms. Found 7 JPA repository interfaces.
+2026-12-17T14:02:17.858+03:00  INFO 27058 --- [ns-quest-system] [  restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-12-17T14:02:17.872+03:00  INFO 27058 --- [ns-quest-system] [  restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-17T14:02:17.872+03:00  INFO 27058 --- [ns-quest-system] [  restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-17T14:02:17.900+03:00  INFO 27058 --- [ns-quest-system] [  restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1215 ms
+2026-12-17T14:02:18.055+03:00  INFO 27058 --- [ns-quest-system] [  restartedMain] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-17T14:02:18.102+03:00  INFO 27058 --- [ns-quest-system] [  restartedMain] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.15.Final
+2026-12-17T14:02:18.520+03:00  INFO 27058 --- [ns-quest-system] [  restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-17T14:02:18.549+03:00  INFO 27058 --- [ns-quest-system] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-17T14:02:18.678+03:00  INFO 27058 --- [ns-quest-system] [  restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@4e269dba
+2026-12-17T14:02:18.680+03:00  INFO 27058 --- [ns-quest-system] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-17T14:02:18.736+03:00  INFO 27058 --- [ns-quest-system] [  restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/bdns]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 18.6
+	Default catalog/schema: bdns/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-17T14:02:19.758+03:00  INFO 27058 --- [ns-quest-system] [  restartedMain] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-17T14:02:19.806+03:00  INFO 27058 --- [ns-quest-system] [  restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-17T14:02:20.125+03:00  INFO 27058 --- [ns-quest-system] [  restartedMain] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-17T14:02:21.306+03:00  WARN 27058 --- [ns-quest-system] [  restartedMain] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-17T14:02:21.632+03:00  INFO 27058 --- [ns-quest-system] [  restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-12-17T14:02:21.637+03:00  INFO 27058 --- [ns-quest-system] [  restartedMain] com.stalker.ns.NsApplicationKt           : Started NsApplicationKt in 5.427 seconds (process running for 5.796)
+Hibernate: 
+    select
+        count(*) 
+    from
+        factions f1_0
+Данные уже есть в БД — загрузка пропущена
+2026-12-17T14:02:27.192+03:00  INFO 27058 --- [ns-quest-system] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-17T14:02:27.192+03:00  INFO 27058 --- [ns-quest-system] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-17T14:02:27.194+03:00  INFO 27058 --- [ns-quest-system] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+Hibernate: 
+    select
+        q1_0.id,
+        q1_0.giver_npc_id,
+        q1_0.name 
+    from
+        quests q1_0
+Hibernate: 
+    select
+        n1_0.id,
+        n1_0.faction_id,
+        n1_0.location_id,
+        n1_0.name 
+    from
+        npcs n1_0 
+    where
+        n1_0.id=?
+Hibernate: 
+    select
+        f1_0.id,
+        f1_0.name 
+    from
+        factions f1_0 
+    where
+        f1_0.id=?
+Hibernate: 
+    select
+        l1_0.id,
+        l1_0.name 
+    from
+        locations l1_0 
+    where
+        l1_0.id=?
+Hibernate: 
+    select
+        n1_0.id,
+        n1_0.faction_id,
+        n1_0.location_id,
+        n1_0.name 
+    from
+        npcs n1_0 
+    where
+        n1_0.id=?
+Hibernate: 
+    select
+        n1_0.id,
+        n1_0.faction_id,
+        n1_0.location_id,
+        n1_0.name 
+    from
+        npcs n1_0 
+    where
+        n1_0.id=?
+Hibernate: 
+    select
+        f1_0.id,
+        f1_0.name 
+    from
+        factions f1_0 
+    where
+        f1_0.id=?
+Hibernate: 
+    select
+        n1_0.id,
+        n1_0.faction_id,
+        n1_0.location_id,
+        n1_0.name 
+    from
+        npcs n1_0 
+    where
+        n1_0.id=?
+Hibernate: 
+    select
+        l1_0.id,
+        l1_0.name 
+    from
+        locations l1_0 
+    where
+        l1_0.id=?
+Hibernate: 
+    select
+        q1_0.id,
+        q1_0.giver_npc_id,
+        q1_0.name 
+    from
+        quests q1_0
+Hibernate: 
+    select
+        n1_0.id,
+        n1_0.faction_id,
+        n1_0.location_id,
+        n1_0.name 
+    from
+        npcs n1_0 
+    where
+        n1_0.id=?
+Hibernate: 
+    select
+        f1_0.id,
+        f1_0.name 
+    from
+        factions f1_0 
+    where
+        f1_0.id=?
+Hibernate: 
+    select
+        l1_0.id,
+        l1_0.name 
+    from
+        locations l1_0 
+    where
+        l1_0.id=?
+Hibernate: 
+    select
+        n1_0.id,
+        n1_0.faction_id,
+        n1_0.location_id,
+        n1_0.name 
+    from
+        npcs n1_0 
+    where
+        n1_0.id=?
+Hibernate: 
+    select
+        n1_0.id,
+        n1_0.faction_id,
+        n1_0.location_id,
+        n1_0.name 
+    from
+        npcs n1_0 
+    where
+        n1_0.id=?
+Hibernate: 
+    select
+        f1_0.id,
+        f1_0.name 
+    from
+        factions f1_0 
+    where
+        f1_0.id=?
+Hibernate: 
+    select
+        n1_0.id,
+        n1_0.faction_id,
+        n1_0.location_id,
+        n1_0.name 
+    from
+        npcs n1_0 
+    where
+        n1_0.id=?
+Hibernate: 
+    select
+        l1_0.id,
+        l1_0.name 
+    from
+        locations l1_0 
+    where
+        l1_0.id=?
+Hibernate: 
+    select
+        q1_0.id,
+        q1_0.giver_npc_id,
+        q1_0.name 
+    from
+        quests q1_0 
+    where
+        q1_0.id=?
+Hibernate: 
+    select
+        n1_0.id,
+        n1_0.faction_id,
+        n1_0.location_id,
+        n1_0.name 
+    from
+        npcs n1_0 
+    where
+        n1_0.id=?
+Hibernate: 
+    select
+        f1_0.id,
+        f1_0.name 
+    from
+        factions f1_0 
+    where
+        f1_0.id=?
+Hibernate: 
+    select
+        l1_0.id,
+        l1_0.name 
+    from
+        locations l1_0 
+    where
+        l1_0.id=?
+Hibernate: 
+    select
+        q1_0.id,
+        q1_0.giver_npc_id,
+        q1_0.name 
+    from
+        quests q1_0 
+    where
+        upper(q1_0.name) like upper(?) escape '\'
+Hibernate: 
+    select
+        n1_0.id,
+        n1_0.faction_id,
+        n1_0.location_id,
+        n1_0.name 
+    from
+        npcs n1_0 
+    where
+        n1_0.id=?
+Hibernate: 
+    select
+        f1_0.id,
+        f1_0.name 
+    from
+        factions f1_0 
+    where
+        f1_0.id=?
+Hibernate: 
+    select
+        l1_0.id,
+        l1_0.name 
+    from
+        locations l1_0 
+    where
+        l1_0.id=?
+Hibernate: 
+    select
+        q1_0.id,
+        q1_0.giver_npc_id,
+        q1_0.name 
+    from
+        quests q1_0 
+    where
+        q1_0.id=?
+Hibernate: 
+    select
+        qr1_0.item_id,
+        qr1_0.quest_id,
+        qr1_0.num 
+    from
+        quest_rewards qr1_0 
+    where
+        qr1_0.quest_id=?
+Hibernate: 
+    select
+        i1_0.id,
+        i1_0.name,
+        i1_0.type_id 
+    from
+        items i1_0 
+    where
+        i1_0.id=?
+Hibernate: 
+    select
+        n1_0.id,
+        n1_0.faction_id,
+        n1_0.location_id,
+        n1_0.name 
+    from
+        npcs n1_0 
+    where
+        n1_0.id=?
+Hibernate: 
+    insert 
+    into
+        quests
+        (giver_npc_id, name) 
+    values
+        (?, ?)
+Hibernate: 
+    select
+        f1_0.id,
+        f1_0.name 
+    from
+        factions f1_0 
+    where
+        f1_0.id=?
+Hibernate: 
+    select
+        l1_0.id,
+        l1_0.name 
+    from
+        locations l1_0 
+    where
+        l1_0.id=?
+Hibernate: 
+    select
+        q1_0.id,
+        q1_0.giver_npc_id,
+        q1_0.name 
+    from
+        quests q1_0 
+    where
+        q1_0.id=?
+Hibernate: 
+    select
+        n1_0.id,
+        n1_0.faction_id,
+        n1_0.location_id,
+        n1_0.name 
+    from
+        npcs n1_0 
+    where
+        n1_0.id=?
+Hibernate: 
+    update
+        quests 
+    set
+        giver_npc_id=?,
+        name=? 
+    where
+        id=?
+Hibernate: 
+    select
+        f1_0.id,
+        f1_0.name 
+    from
+        factions f1_0 
+    where
+        f1_0.id=?
+Hibernate: 
+    select
+        l1_0.id,
+        l1_0.name 
+    from
+        locations l1_0 
+    where
+        l1_0.id=?
+Hibernate: 
+    select
+        q1_0.id,
+        q1_0.giver_npc_id,
+        q1_0.name 
+    from
+        quests q1_0 
+    where
+        q1_0.id=?
+Hibernate: 
+    select
+        r1_0.quest_id,
+        r1_0.item_id,
+        r1_0.num 
+    from
+        quest_rewards r1_0 
+    where
+        r1_0.quest_id=?
+Hibernate: 
+    delete 
+    from
+        quest_rewards 
+    where
+        item_id=? 
+        and quest_id=?
+Hibernate: 
+    delete 
+    from
+        quests 
+    where
+        id=?
+Hibernate: 
+    select
+        q1_0.id,
+        q1_0.giver_npc_id,
+        q1_0.name 
+    from
+        quests q1_0 
+    where
+        q1_0.id=?
+Hibernate: 
+    select
+        i1_0.id,
+        i1_0.name,
+        i1_0.type_id 
+    from
+        items i1_0 
+    where
+        i1_0.id=?
+Hibernate: 
+    select
+        qr1_0.item_id,
+        qr1_0.quest_id,
+        qr1_0.num 
+    from
+        quest_rewards qr1_0 
+    where
+        (
+            qr1_0.item_id, qr1_0.quest_id
+        ) in ((?, ?))
+Hibernate: 
+    insert 
+    into
+        quest_rewards
+        (num, item_id, quest_id) 
+    values
+        (?, ?, ?)
+2026-12-17T14:03:31.552+03:00  WARN 27058 --- [ns-quest-system] [nio-8080-exec-1] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [0] in public org.springframework.http.ResponseEntity<com.stalker.ns.dto.QuestDTO> com.stalker.ns.controller.QuestController.create(com.stalker.ns.dto.CreateQuestDTO) with 2 errors: [Field error in object 'createQuestDTO' on field 'giverNpcId': rejected value [null]; codes [NotNull.createQuestDTO.giverNpcId,NotNull.giverNpcId,NotNull.java.lang.Integer,NotNull]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [createQuestDTO.giverNpcId,giverNpcId]; arguments []; default message [giverNpcId]]; default message [ID квестодателя обязателен]] [Field error in object 'createQuestDTO' on field 'name': rejected value []; codes [NotBlank.createQuestDTO.name,NotBlank.name,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [createQuestDTO.name,name]; arguments []; default message [name]]; default message [Название квеста обязательно]] ]
+Hibernate: 
+    select
+        f1_0.id,
+        f1_0.name 
+    from
+        factions f1_0 
+    where
+        f1_0.id=?
+Hibernate: 
+    delete 
+    from
+        factions 
+    where
+        id=?
+2026-12-17T14:03:31.591+03:00  WARN 27058 --- [ns-quest-system] [nio-8080-exec-2] org.hibernate.orm.jdbc.error             : HHH000247: ErrorCode: 0, SQLState: 23503
+2026-12-17T14:03:31.591+03:00  WARN 27058 --- [ns-quest-system] [nio-8080-exec-2] org.hibernate.orm.jdbc.error             : ERROR: update or delete on table "factions" violates foreign key constraint "fkqegnw86ig740vevms44mb294i" on table "npcs"
+  Подробности: Key (id)=(1) is still referenced from table "npcs".
+2026-12-17T14:03:31.607+03:00  WARN 27058 --- [ns-quest-system] [nio-8080-exec-2] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [org.springframework.dao.DataIntegrityViolationException: could not execute statement [ERROR: update or delete on table "factions" violates foreign key constraint "fkqegnw86ig740vevms44mb294i" on table "npcs"<EOL>  Подробности: Key (id)=(1) is still referenced from table "npcs".] [delete from factions where id=?]; SQL [delete from factions where id=?]; constraint [fkqegnw86ig740vevms44mb294i]]

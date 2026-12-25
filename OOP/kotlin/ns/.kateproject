@@ -1,0 +1,54 @@
+{
+    "name": "Sub project",
+    "files": [
+        {
+            "recursive": true,
+            "include": [
+                "*.java",
+                "*.kt",
+                "*.groovy",
+                "*.gradle",
+                "*.gradle.kts",
+                "*.xml",
+                "*.properties",
+                "*.yml",
+                "*.yaml"
+            ],
+            "exclude": [
+                ".git",
+                "build",
+                ".gradle",
+                "out",
+                "*.class",
+                "*.jar"
+            ]
+        }
+    ],
+    "build": {
+        "directory": ".",
+        "targets": [
+            {
+                "name": "Собрать",
+                "build_cmd": "./gradlew build"
+            },
+            {
+                "name": "Очистка",
+                "build_cmd": "./gradlew clean"
+            },
+            {
+                "name": "Запустить приложение",
+                "build_cmd": "./gradlew bootRun"
+            },
+            {
+                "name": "Тесты",
+                "build_cmd": "./gradlew test"
+            },
+            {
+                "name": "Собрать JAR",
+                "build_cmd": "./gradlew bootJar"
+            }
+            ],
+            "default_target": "Собрать"
+        },
+        "indexerEnabled": true
+}
